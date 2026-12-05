@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SnipQuip: turn your TikTok LIVEs into ready-to-post clips</title>
+<meta name="description" content="SnipQuip watches your TikTok LIVE chat and gifts, finds your best moments, and cuts them into vertical clips with word-by-word captions. Windows app, $19.99/month.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FF3D71%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23A855F7%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2322D3EE%22/%3E%3C/linearGradient%3E%3Cpath%20id%3D%22bubble%22%20d%3D%22M156%20112%20H356%20a60%2060%200%200%201%2060%2060%20V292%20a60%2060%200%200%201%20-60%2060%20H222%20L150%20410%20c-8%206%20-18%200%20-16%20-10%20L146%20352%20a60%2060%200%200%201%20-50%20-60%20V172%20a60%2060%200%200%201%2060%20-60%20Z%22/%3E%3CclipPath%20id%3D%22main%22%3E%3Cpath%20d%3D%22M0%200%20H204%20L512%20308%20V512%20H0%20Z%22/%3E%3C/clipPath%3E%3CclipPath%20id%3D%22corner%22%3E%3Cpath%20d%3D%22M224%200%20H512%20V288%20Z%22/%3E%3C/clipPath%3E%3Cmask%20id%3D%22play%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M216%20176%20V288%20L308%20232%20Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%2222%22%20stroke-linejoin%3D%22round%22/%3E%3C/mask%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22118%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20mask%3D%22url%28%23play%29%22%3E%3Cuse%20href%3D%22%23bubble%22%20fill%3D%22%23fff%22%20clip-path%3D%22url%28%23main%29%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2818%20-18%29%22%3E%3Cuse%20href%3D%22%23bubble%22%20fill%3D%22%23fff%22%20clip-path%3D%22url%28%23corner%29%22/%3E%3C/g%3E%3C/svg%3E%20">
+<style>
+:root{
+  --bg:#0B0B10;--panel:#13131B;--panel2:#191923;--line:#25252F;--line2:#30303C;
+  --text:#EDEDF3;--muted:#9A9AAB;--dim:#5E5E6E;--accent:#FF3D71;--good:#34D399;--warn:#FBBF24;--bad:#F87171;
+  --grad:linear-gradient(135deg,#FF3D71 0%,#A855F7 55%,#22D3EE 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.glow{position:absolute;inset:0 0 auto 0;height:720px;pointer-events:none;background:radial-gradient(60% 60% at 50% 0%,rgba(168,85,247,.22),transparent 70%),radial-gradient(40% 40% at 85% 10%,rgba(255,61,113,.14),transparent 70%)}
+header{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:20px 0}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 24px rgba(255,61,113,.35)}
+.brand{font-weight:700;letter-spacing:-.2px;font-size:18px}
+header nav{margin-left:auto;display:flex;gap:22px;align-items:center;font-size:14.5px;color:var(--muted)}
+header nav a{text-decoration:none}header nav a:hover{color:var(--text)}
+.btn{display:inline-block;border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:650;cursor:pointer;text-decoration:none;color:#fff;background:var(--grad);box-shadow:0 8px 30px rgba(255,61,113,.28);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 36px rgba(255,61,113,.38)}
+.btn.ghost{background:var(--panel2);border:1px solid var(--line2);box-shadow:none;color:var(--text)}
+.btn.small{padding:9px 16px;font-size:14px;border-radius:10px}
+.hero{position:relative;z-index:1;text-align:center;padding:64px 0 36px}
+.pill{display:inline-block;font-size:13px;font-weight:600;color:#D6BCFF;background:rgba(168,85,247,.14);border:1px solid rgba(168,85,247,.35);border-radius:30px;padding:6px 14px;margin-bottom:22px}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.06;letter-spacing:-1.6px;font-weight:800;max-width:860px;margin:0 auto}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:660px;margin:22px auto 32px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.note{margin-top:14px;font-size:13.5px;color:var(--dim)}
+.shot{position:relative;z-index:1;margin:46px auto 0;max-width:980px;border-radius:18px;padding:10px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02));border:1px solid var(--line2);box-shadow:0 40px 120px rgba(168,85,247,.22)}
+.shot img{display:block;width:100%;height:auto;border-radius:11px}
+section{position:relative;padding:84px 0}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-1px;line-height:1.15;text-align:center;font-weight:750}
+.sub{color:var(--muted);text-align:center;max-width:600px;margin:14px auto 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.num{width:34px;height:34px;border-radius:10px;background:rgba(168,85,247,.16);color:#D6BCFF;display:grid;place-items:center;font-weight:700;margin-bottom:14px}
+.step h3,.feat h3{font-size:17.5px;letter-spacing:-.2px;margin-bottom:6px}
+.step p,.feat p{color:var(--muted);font-size:15px}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.ic{width:40px;height:40px;border-radius:12px;background:var(--grad);display:grid;place-items:center;margin-bottom:14px}
+.ic svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:46px}
+.duo .shot{margin:0}
+.cap{margin-top:12px;text-align:center;color:var(--muted);font-size:14.5px}
+.buy{display:grid;grid-template-columns:1fr 1.05fr;gap:0;margin-top:46px;background:var(--panel);border:1px solid var(--line2);border-radius:24px;overflow:hidden;box-shadow:0 30px 100px rgba(255,61,113,.12)}
+.buy .l{padding:36px;background:linear-gradient(160deg,rgba(255,61,113,.10),rgba(168,85,247,.08) 60%,transparent)}
+.buy .r{padding:36px;border-left:1px solid var(--line)}
+.price{font-size:54px;font-weight:800;letter-spacing:-2px;line-height:1}
+.price span{font-size:18px;color:var(--muted);font-weight:500;letter-spacing:0}
+.list{list-style:none;margin:22px 0 0;display:grid;gap:11px}
+.list li{display:flex;gap:10px;color:#D8D8E2;font-size:15.5px}
+.list li:before{content:"";flex:none;width:19px;height:19px;margin-top:3px;border-radius:50%;background:rgba(52,211,153,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334D399' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+label.f{display:block;font-weight:650;margin-bottom:8px}
+.field{display:flex;align-items:center;gap:6px;background:#0B0B10;border:1px solid var(--line2);border-radius:12px;padding:0 14px}
+.field:focus-within{border-color:#A855F7;box-shadow:0 0 0 3px rgba(168,85,247,.2)}
+.field span{color:var(--muted)}
+.field input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit;padding:13px 0}
+.hint{font-size:13.5px;color:var(--dim);margin-top:8px}
+.err{color:var(--bad);font-size:14px;margin-top:10px;min-height:20px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:16px 0 18px;font-size:14.5px;color:#D8D8E2;cursor:pointer}
+.chk input{margin-top:5px;accent-color:#A855F7;width:16px;height:16px;flex:none}
+#ppBox{min-height:56px;opacity:.45;pointer-events:none;transition:opacity .2s}
+#ppBox.on{opacity:1;pointer-events:auto}
+.test{display:none;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4);color:var(--warn);font-size:13.5px;border-radius:10px;padding:9px 12px;margin-bottom:16px}
+.soon{display:none;background:var(--panel2);border:1px solid var(--line2);color:var(--muted);border-radius:12px;padding:14px 16px;font-size:14.5px}
+.secure{margin-top:14px;font-size:13px;color:var(--dim)}
+.only{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:12px 24px;border-radius:999px;background:var(--grad);color:#fff;font-weight:800;font-size:clamp(17px,2.4vw,24px);letter-spacing:-.3px;box-shadow:0 12px 40px -10px rgba(168,85,247,.7),0 0 0 1px rgba(255,255,255,.15) inset}
+.only span{font-size:.9em}
+.hero .only + .pill{display:table;margin:0 auto 22px}
+@media(max-width:520px){.only{font-size:16px;padding:10px 18px;gap:7px}}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
+.pl{position:relative;background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:13px 14px;color:var(--text);font:inherit;cursor:pointer;text-align:left}
+.pl.on{border-color:#A855F7;box-shadow:0 0 0 1px #A855F7;background:rgba(168,85,247,.10)}
+.pl b{display:block;font-size:13px;color:var(--muted);font-weight:600}.pl span{display:block;font-size:24px;font-weight:800;letter-spacing:-.8px}
+.pl small{color:var(--dim);font-size:12.5px}.pl i{position:absolute;top:-9px;right:10px;font-style:normal;font-size:11px;font-weight:700;background:var(--good);color:#062b1d;padding:2px 8px;border-radius:20px}
+.who{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.have{margin-top:14px;font-size:13.5px;color:var(--dim)}.have a{color:#D6BCFF}
+.steps{margin:16px 0 20px 20px;display:grid;gap:12px;color:#D8D8E2}
+.done h3{font-size:24px;letter-spacing:-.5px}
+.done ol{margin:16px 0 0 20px;display:grid;gap:10px;color:#D8D8E2}
+.done .btn{margin-top:20px}
+.faq{max-width:760px;margin:40px auto 0;display:grid;gap:10px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 20px}
+summary{cursor:pointer;font-weight:650;padding:15px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--muted);font-size:20px;line-height:1}
+details[open] summary:after{content:"\2212"}
+details p{color:var(--muted);padding:0 0 16px;font-size:15.5px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--dim);font-size:13.5px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+footer .links{display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text)}
+@media(max-width:860px){
+  .steps,.feats,.duo{grid-template-columns:1fr}
+  .buy{grid-template-columns:1fr}.buy .r{border-left:0;border-top:1px solid var(--line)}
+  header nav a.hide{display:none}
+}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="80 80 360 360" width="24" height="24" aria-hidden="true"><defs><path id="sqB" d="M156 112 H356 a60 60 0 0 1 60 60 V292 a60 60 0 0 1 -60 60 H222 L150 410 c-8 6 -18 0 -16 -10 L146 352 a60 60 0 0 1 -50 -60 V172 a60 60 0 0 1 60 -60 Z"/><clipPath id="sqM"><path d="M0 0 H204 L512 308 V512 H0 Z"/></clipPath><clipPath id="sqC"><path d="M224 0 H512 V288 Z"/></clipPath><mask id="sqP"><rect width="512" height="512" fill="#fff"/><path d="M216 176 V288 L308 232 Z" fill="#000" stroke="#000" stroke-width="22" stroke-linejoin="round"/></mask></defs><g mask="url(#sqP)"><use href="#sqB" fill="#fff" clip-path="url(#sqM)"/></g><g transform="translate(18 -18)"><use href="#sqB" fill="#fff" clip-path="url(#sqC)"/></g></svg></div>
+    <div class="brand">SnipQuip</div>
+    <nav><a class="hide" href="#how">How it works</a><a class="hide" href="#features">Features</a><a class="hide" href="#faq">FAQ</a><a class="btn small" href="#buy">Get started</a></nav>
+  </header>
+
+  <div class="hero">
+    <div class="only"><span>★</span> The only TikTok-integrated clipper</div>
+    <div class="pill">For TikTok LIVE creators &middot; Windows</div>
+    <h1>Your best LIVE moments, <em>cut and captioned</em> before you log off.</h1>
+    <p class="lead">SnipQuip listens to your chat, gifts and follows while you stream, finds the moments that popped, and turns them into vertical clips with word-by-word captions.</p>
+    <div class="cta"><a class="btn" href="#buy">Get SnipQuip &middot; $19.99/mo</a><a class="btn ghost" href="#how">See how it works</a></div>
+    <p class="note">Cancel anytime from your PayPal account.</p>
+    <div class="shot"><img src="img/home.png" alt="SnipQuip home screen with stream stats and a going-live checklist" width="1240" height="780"></div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Stream like normal. We find the clips.</h2>
+    <p class="sub">No scrubbing through hours of recording. Three steps and the work is done.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Open SnipQuip, start capture, then go LIVE</h3><p>Open the SnipQuip app and hit Start capture, then go live in TikTok LIVE Studio. It records your chat, gifts, likes and follows with timestamps.</p></div>
+      <div class="step"><div class="num">2</div><h3>Hit record and stream</h3><p>Hit Start recording in LIVE Studio and stream like normal. SnipQuip finds your best moments on its own from spikes in chat, gifts and follows. Want to be sure a moment makes it? Tap F8 or say your keyword.</p></div>
+      <div class="step"><div class="num">3</div><h3>Get clips when you're done</h3><p>When your stream ends, pick it, choose how many clips you want, and SnipQuip cuts the best moments into vertical clips with captions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="padding-top:20px">
+  <div class="wrap">
+    <h2>Built around how TikTok LIVE actually works</h2>
+    <p class="sub">Most clip tools guess from the video. SnipQuip also reads what your audience did.</p>
+    <div class="feats">
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18V8M9 18V4M14 18v-7M19 18V6"/></svg></div><h3>Finds moments from your audience</h3><p>Scores every moment by chat speed, gifts, new follows, your own audio and the marks you made.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg></div><h3>Vertical, ready for TikTok</h3><p>Clips are cut to 1080&times;1920 in short, medium or long lengths, with cuts that land on the end of a sentence.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13"/></svg></div><h3>Word-by-word captions</h3><p>Five styles: Bold Yellow, Clean White, Neon Pink, Boxed and Big Pop. Fix any misheard word before you post.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 18.5 9.5 8 20H4v-4z"/></svg></div><h3>Edit without starting over</h3><p>Extend or trim a clip, change the caption style, and re-cut from your original recording.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div><h3>Schedule your posts</h3><p>Pick a day and time. SnipQuip reminds you and opens TikTok with the clip ready to paste.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4M5 21h14"/></svg></div><h3>One-click install</h3><p>A normal Windows installer, no admin rights needed. The speech models are included, so there's nothing extra to download.</p></div>
+    </div>
+    <div class="duo">
+      <div><div class="shot"><img src="img/clips.png" alt="The Clips page showing ranked vertical clip cards" width="1240" height="780"></div><p class="cap">Ranked clips, with the chat and gifts behind each one</p></div>
+      <div><div class="shot"><img src="img/schedule.png" alt="The Schedule page with upcoming posts" width="1240" height="780"></div><p class="cap">Plan when each clip goes out</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="buy" style="padding-top:30px">
+  <div class="wrap">
+    <h2>One plan. Everything included.</h2>
+    <p class="sub">Pay here with PayPal, download the app, and it unlocks by itself as soon as you sign in with your TikTok username.</p>
+    <div class="buy">
+      <div class="l">
+        <div class="price">$<span style="font-size:inherit;color:inherit;font-weight:inherit;letter-spacing:inherit">19.99</span> <span>/ month</span></div>
+        <p class="hint" style="margin-top:10px">or $199.99 / year (2 months free)</p>
+        <ul class="list">
+          <li>Finds your best clips automatically from spikes in live chat, gifts and follows</li>
+          <li>Clips ready to post in seconds after your stream</li>
+          <li>Word-by-word captions in five styles</li>
+          <li>Clip editor and post scheduler</li>
+          <li>Works with TikTok LIVE Studio recordings</li>
+          <li>Cancel anytime in PayPal</li>
+        </ul>
+      </div>
+      <div class="r">
+        <div id="checkout">
+          <div class="test" id="test">Test mode: payments use PayPal sandbox accounts, no real money moves.</div>
+          <label class="f" for="u">Your TikTok username</label>
+          <div class="field"><span>@</span><input id="u" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="25" placeholder="yourname"></div>
+          <p class="hint">Your license is tied to this account. Type it exactly as it appears on your TikTok profile.</p>
+          <div class="plans">
+            <button class="pl on" type="button" data-p="monthly"><b>Monthly</b><span>$19.99</span><small>per month</small></button>
+            <button class="pl" type="button" data-p="yearly"><i>Save 17%</i><b>Yearly</b><span>$199.99</span><small>per year &middot; 2 months free</small></button>
+          </div>
+          <label class="chk"><input type="checkbox" id="agree"><span>I understand the license works for <b id="uShow">@yourname</b> on one PC, and I agree to the <a href="/terms" target="_blank" style="color:#D6BCFF">Terms of Service</a> and <a href="/privacy" target="_blank" style="color:#D6BCFF">Privacy Policy</a>, including the <a href="#refunds" style="color:#D6BCFF">refund policy</a>.</span></label>
+          <div id="ppBox"></div>
+          <div class="soon" id="soon">Checkout is opening soon. Check back shortly.</div>
+          <div class="err" id="err"></div>
+          <p class="secure">Secure checkout by PayPal. We never see your card or bank details. Cancel anytime in PayPal.</p>
+          <p class="have" id="have" style="display:none">Already subscribed? <a id="dl2" href="#">Download SnipQuip</a></p>
+        </div>
+        <div class="done" id="done" style="display:none">
+          <h3>You're in, <span class="who" id="dWho"></span> 🎉</h3>
+          <p class="hint" style="font-size:15px;color:var(--muted)">Your subscription is active. Now set up the app:</p>
+          <ol>
+            <li><b>Download</b> SnipQuip and run the installer. If Windows shows "Windows protected your PC", click <b>More info &rarr; Run anyway</b>.</li>
+            <li><b>Open the app</b> and enter <b id="dWho2"></b>.</li>
+            <li><b>Accept the agreement</b> and click Continue. It unlocks right away, no waiting.</li>
+          </ol>
+          <a class="btn" id="dl" href="#" style="display:none">Download for Windows</a>
+          <p class="soon" id="noDl" style="margin-top:18px">Your download link is on its way. We'll send it to you shortly.</p>
+          <p class="hint" id="dId" style="margin-top:16px"></p>
+          <p class="hint">Need help? Email <a href="mailto:snipquipsupport@gmail.com" style="color:#D6BCFF">snipquipsupport@gmail.com</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>What do I need to use it?</summary><p>A Windows 10 or 11 PC and TikTok LIVE Studio. SnipQuip captures your chat while you stream and cuts clips from the recording that LIVE Studio saves.</p></details>
+      <details><summary>Does it post to TikTok for me?</summary><p>TikTok doesn't let other apps post on your behalf. SnipQuip gets the clip ready, then opens TikTok with it ready to paste, and the scheduler reminds you when it's time.</p></details>
+      <details><summary>Why does it ask for my TikTok username?</summary><p>Your license is tied to your TikTok account. After you pay, open the app on your PC and enter the same username. It unlocks right away. You can also subscribe from inside the app.</p></details>
+      <details><summary>Can I use it on a second PC?</summary><p>One license runs on one PC at a time: the first PC you open the app on. If you change computers, open the app on the new one and email <a href="mailto:snipquipsupport@gmail.com" style="color:#D6BCFF">snipquipsupport@gmail.com</a>, and we'll move your license over.</p></details>
+      <details><summary>How do I cancel?</summary><p>In your PayPal account, open Settings &rarr; Payments &rarr; Manage automatic payments, choose SnipQuip and cancel. You keep access until the end of the period you've already paid for.</p></details>
+      <details id="refunds"><summary>Can I get a refund?</summary><p>Refunds are available within 3 days of your first payment. Email <a href="mailto:snipquipsupport@gmail.com" style="color:#D6BCFF">snipquipsupport@gmail.com</a> with your TikTok username. After that, all sales are final. You can still cancel anytime in PayPal and keep access until the end of the period you've already paid for.</p></details>
+      <details><summary>How do I get help?</summary><p>Email <a href="mailto:snipquipsupport@gmail.com" style="color:#D6BCFF">snipquipsupport@gmail.com</a> with your TikTok username and what's going on. That's also where to ask for a refund or to move your license to a new PC.</p></details>
+      <details><summary>Where is my data stored?</summary><p>Your stream logs, recordings and clips stay on your own PC, in the SnipQuip folder in Documents. Only your TikTok username, a device ID, your PC's name and the app version are sent to our license server to check your license. Details are in the <a href="/privacy" style="color:#D6BCFF">Privacy Policy</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>&copy; <span id="yr">2026</span> SnipQuip</span><span class="links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:snipquipsupport@gmail.com">snipquipsupport@gmail.com</a></span><span>Not affiliated with or endorsed by TikTok.</span></div></footer>
+
+<script>
+/* The license server. It gives this page the PayPal plan IDs and the download link,
+   and unlocks the app for the TikTok username once PayPal confirms the payment. */
+const API = "https://liveclip-license.ttkdot.workers.dev";
+
+const $ = id => document.getElementById(id);
+const USER_RE = /^[a-z0-9._]{2,24}$/;
+let shop = null, plan = "monthly", busy = false;
+const uname = () => $("u").value.trim().replace(/^@/, "").toLowerCase();
+const valid = () => USER_RE.test(uname()) && $("agree").checked;
+const err = t => $("err").textContent = t || "";
+
+function refresh() {
+  const u = uname();
+  $("uShow").textContent = "@" + (u || "yourname");
+  $("ppBox").classList.toggle("on", valid());
+  if (u && !USER_RE.test(u)) err("TikTok usernames use only letters, numbers, dots and underscores (2 to 24 characters).");
+  else err("");
+}
+$("u").addEventListener("input", () => { const v = $("u").value; if (v.startsWith("@")) $("u").value = v.replace(/^@+/, ""); refresh(); });
+$("agree").addEventListener("change", refresh);
+document.querySelectorAll(".pl").forEach(b => b.onclick = () => {
+  plan = b.dataset.p;
+  document.querySelectorAll(".pl").forEach(x => x.classList.toggle("on", x === b));
+});
+
+function showDownload(url) {
+  if (!url) return;
+  $("dl").href = url; $("dl").style.display = "inline-block"; $("noDl").style.display = "none";
+  $("dl2").href = url; $("have").style.display = "block";
+}
+
+function success(u, subId) {
+  $("checkout").style.display = "none"; $("done").style.display = "block";
+  $("dWho").textContent = "@" + u; $("dWho2").textContent = "@" + u;
+  $("dId").textContent = "Keep this for your records. PayPal subscription ID: " + subId;
+  if (shop) showDownload(shop.download);
+  $("buy").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function start() {
+  try { shop = await (await fetch(API + "/api/shop", { cache: "no-store" })).json(); }
+  catch (e) { shop = null; }
+  if (!shop || !shop.ready) { $("ppBox").style.display = "none"; $("soon").style.display = "block"; return; }
+  if (shop.mode === "sandbox") $("test").style.display = "block";
+  showDownload(shop.download);
+  const sdk = document.createElement("script");
+  sdk.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(shop.client_id) + "&vault=true&intent=subscription";
+  sdk.dataset.namespace = "PayPalSDK";
+  sdk.onerror = () => err("PayPal didn't load. Turn off ad blockers for this page and refresh.");
+  sdk.onload = () => window.PayPalSDK.Buttons({
+    style: { shape: "pill", color: "gold", layout: "vertical", label: "subscribe" },
+    onClick: (d, actions) => {
+      if (!USER_RE.test(uname())) { err("Enter your TikTok username first."); return actions.reject(); }
+      if (!$("agree").checked) { err("Tick the box to confirm your username first."); return actions.reject(); }
+      err(""); return actions.resolve();
+    },
+    createSubscription: (d, a) => a.subscription.create({ plan_id: shop.plans[plan].id, custom_id: "web:" + uname() }),
+    onApprove: async d => {
+      if (busy) return; busy = true;
+      const u = uname();
+      $("ppBox").classList.remove("on"); err("");
+      $("err").style.color = "var(--muted)"; $("err").textContent = "Activating your license…";
+      try {
+        const r = await (await fetch(API + "/api/paypal/confirm", { method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ subscriptionID: d.subscriptionID }) })).json();
+        if (!r.ok) throw new Error(r.error || "activation failed");
+      } catch (e) { /* PayPal also tells our server directly, so the license still activates within a minute or two */ }
+      success(u, d.subscriptionID);
+    },
+    onError: e => err("PayPal had a problem: " + (e && e.message || "please try again") + "."),
+  }).render("#ppBox");
+  document.head.appendChild(sdk);
+}
+start();
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
