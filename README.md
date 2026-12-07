@@ -1,11 +1,11 @@
-# SnipQuip
+# Clip Spree
 
-SnipQuip turns your TikTok LIVE streams into ready-to-post vertical clips with captions. Windows app.
+Clip Spree turns your TikTok LIVE streams into ready-to-post vertical clips with captions. Windows app.
 
-**Download:** see [Releases](https://github.com/kdotkrs/snipquip-releases/releases/latest) and get **SnipQuip Setup.exe**.
+**Download:** see [Releases](https://github.com/kdotkrs/snipquip-releases/releases/latest) and get **Clip Spree Setup.exe**.
 
-**Get a license:** https://snipquip.pages.dev
+**Get a license:** https://clipspree.app
 
-**Support:** snipquipsupport@gmail.com
+**Support:** support@clipspree.app
 
-The `site` folder is the public website (snipquip.pages.dev).
+The `site` folder is the public website (clipspree.app).
