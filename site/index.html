@@ -184,6 +184,9 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--muted);t
             <button class="pl on" type="button" data-p="monthly"><b>Monthly</b><span>$19.99</span><small>per month</small></button>
             <button class="pl" type="button" data-p="yearly"><i>Save 17%</i><b>Yearly</b><span>$199.99</span><small>per year &middot; 2 months free</small></button>
           </div>
+          <label class="f" for="ag" style="margin-top:14px">Agency code <span style="color:var(--dim);font-weight:400">(optional)</span></label>
+          <div class="field"><input id="ag" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="If an agency sent you, enter their code" style="text-transform:uppercase"></div>
+          <p class="hint" id="agMsg" style="min-height:18px"></p>
           <label class="chk"><input type="checkbox" id="agree"><span>I understand the license works for <b id="uShow">@yourname</b> on one PC, and I agree to the <a href="/terms" target="_blank" style="color:#D6BCFF">Terms of Service</a> and <a href="/privacy" target="_blank" style="color:#D6BCFF">Privacy Policy</a>, including the <a href="#refunds" style="color:#D6BCFF">refund policy</a>.</span></label>
           <div id="ppBox"></div>
           <div class="soon" id="soon">Checkout is opening soon. Check back shortly.</div>
@@ -239,6 +242,30 @@ const uname = () => $("u").value.trim().replace(/^@/, "").toLowerCase();
 const valid = () => USER_RE.test(uname()) && $("agree").checked;
 const err = t => $("err").textContent = t || "";
 
+/* Agency code: typed in, or filled in from a partner link like clipspree.app/?ref=GRAVITASQ (remembered for 30 days). */
+const agCode = () => $("ag").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+let agTimer = 0;
+async function checkAgency() {
+  const c = agCode(); $("agMsg").textContent = ""; $("agMsg").style.color = "";
+  if (c.length < 3) return;
+  try {
+    const r = await (await fetch(API + "/api/agency?code=" + encodeURIComponent(c), { cache: "no-store" })).json();
+    if (agCode() !== c) return;
+    $("agMsg").textContent = r.ok ? "✓ " + r.name : "That code wasn't found. Check it with your agency, or leave it empty.";
+    $("agMsg").style.color = r.ok ? "var(--good, #34D399)" : "#FBBF24";
+  } catch (e) {}
+}
+$("ag").addEventListener("input", () => { clearTimeout(agTimer); agTimer = setTimeout(checkAgency, 350); });
+(() => {
+  let ref = "";
+  try { ref = (new URLSearchParams(location.search).get("ref") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20); } catch (e) {}
+  try {
+    if (ref) localStorage.setItem("cs_ref", JSON.stringify({ c: ref, t: Date.now() }));
+    else { const s = JSON.parse(localStorage.getItem("cs_ref") || "null"); if (s && Date.now() - s.t < 30 * 864e5) ref = s.c; }
+  } catch (e) {}
+  if (ref) { $("ag").value = ref; checkAgency(); }
+})();
+
 function refresh() {
   const u = uname();
   $("uShow").textContent = "@" + (u || "yourname");
@@ -292,7 +319,7 @@ async function start() {
       $("err").style.color = "var(--muted)"; $("err").textContent = "Activating your license…";
       try {
         const r = await (await fetch(API + "/api/paypal/confirm", { method: "POST", headers: { "content-type": "application/json" },
-          body: JSON.stringify({ subscriptionID: d.subscriptionID }) })).json();
+          body: JSON.stringify({ subscriptionID: d.subscriptionID, agency: agCode() }) })).json();
         if (!r.ok) throw new Error(r.error || "activation failed");
       } catch (e) { /* PayPal also tells our server directly, so the license still activates within a minute or two */ }
       success(u, d.subscriptionID);
